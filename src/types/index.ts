@@ -4,6 +4,8 @@ export enum EServiceType {
   EMERGENCY = 'emergency',
 }
 
+type TStatus = 'draft' | 'completed'
+
 export interface IServiceLog {
   id: string; 
   providerId: string;
@@ -15,7 +17,7 @@ export interface IServiceLog {
   endDate: string;  
   type: EServiceType;
   serviceDescription: string;
-  status: 'draft' | 'completed'; 
+  status: TStatus; 
 }
 
 export type TServiceLogFormData = Omit<IServiceLog, 'id' | 'status'>;
